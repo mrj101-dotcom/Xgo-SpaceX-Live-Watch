@@ -6,7 +6,7 @@ wrapped in a super tech 3D animated orbit hero you can zoom and pan —
 big launch typography, pulsing LIVE WATCH badge, shooting stars, glowing
 rocket trail/flare and countdown flare. Sound-free (no audio).
 
-**Suggested price: US$19** · Phone-first · Left scrolling icon rail ·
+**Subscription: A$20/month · Phone-first · Left scrolling icon rail ·
 3D pop-out animated icon buttons · Works offline (links need internet)
 
 ## Features
@@ -106,3 +106,12 @@ node test.js
 © 2026 Joel Garland / Xgo — All Rights Reserved. Ask first before coding,
 pull request only, at least one approval from moelzy, moelzy merges.
 See `CONTRIBUTING.md`.
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+

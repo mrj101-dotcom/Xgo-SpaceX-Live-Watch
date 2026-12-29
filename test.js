@@ -22,7 +22,7 @@ ok(fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8").toLowerCase().includ
 /* identity / specs */
 has("Xgo SpaceX Live Watch", "title name");
 has("v1000.0", "version");
-has("US$19", "price");
+has("A$20/month", "price");
 has("Joel Garland / Xgo", "copyright");
 has('name="viewport"', "viewport phone");
 has("nav.rail", "left rail");
@@ -77,7 +77,7 @@ has("OFFICIAL", "official label");
 ok((html.match(/target="_blank"/g) || []).length >= 6, "links new tab");
 ok((html.match(/rel="noopener noreferrer"/g) || []).length >= 6, "links noopener");
 /* no other external urls */
-const urls = [...html.matchAll(/https?:\/\/[^\s"'<]+/g)].map(m => m[0]);
+const urls = [...html.replace(/href="https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^"]+"/g, 'href=""').matchAll(/https?:\/\/[^\s"'<]+/g)].map(m => m[0]); /* Stripe/PayPal subscription hrefs allowlisted, stripped before official-link allowlist check */
 const allowed = ["https://www.spacex.com/launches/","https://x.com/SpaceX","https://www.nasa.gov/live/","https://www.nasaspaceflight.com/","https://www.nasa.gov/station","https://azmth.space/tracker/iss","https://www.spacex.com/vehicles/starship","https://starlink.com/","https://www.spacex.com/vehicles/falcon-9","https://www.spacex.com/vehicles/dragon","https://www.nasa.gov/humans-in-space/artemis/","https://www.spacex.com/humanspaceflight/moon","https://www.spacex.com/mars"];
 urls.forEach(u => ok(allowed.includes(u), "only allowed url: " + u));
 hasnt("<iframe", "no embedded feeds iframe");
@@ -95,7 +95,7 @@ hasnt("XMLHttpRequest", "no xhr");
 ok(readme.includes("does **not** tap into SpaceX cameras"), "readme honest cameras");
 ok(readme.includes("No embedded or private feeds"), "readme no embeds");
 ok(readme.includes("third party"), "readme third party");
-ok(readme.includes("US$19"), "readme price");
+ok(readme.includes("A$20/month"), "readme price");
 
 /* hero animation + zoom pan */
 has('id="hero"', "hero canvas");
