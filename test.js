@@ -13,10 +13,10 @@ function has(s, name) { ok(html.includes(s), name || ("has: " + s.slice(0, 60)))
 function hasnt(s, name) { ok(!html.toLowerCase().includes(s.toLowerCase()), name || ("lacks: " + s)); }
 
 /* files */
-["index.html","icon.webp","launch-photo.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js"]
+["index.html","icon.webp","launch-photo.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js", ".gitignore", "SECURITY.md","SUPPORT.md"]
   .forEach(f => ok(fs.existsSync(path.join(dir, f)), "file exists " + f));
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("All Rights Reserved"), "license ARR");
-ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@mrj101-dotcom"), "codeowners moelzy");
+ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@xgo-dotcom"), "codeowners moelzy");
 ok(fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8").toLowerCase().includes("ask first"), "contributing ask first");
 
 /* identity / specs */
@@ -145,10 +145,10 @@ has("photo-strip", "photo banner class");
 ok(fs.statSync(path.join(dir,"launch-photo.webp")).size<300000, "photo compressed <300KB");
 ok(readme.includes("launch-photo.webp"), "readme photo file");
 ok(readme.includes("not a SpaceX photo"), "readme photo label");
-ok(readme.includes("10 files"), "readme 10 files");
+ok(readme.includes("19 top-level entries"), "readme 19 top-level entries");
 has('href="data:image/webp;base64,', "favicon icon embedded data URI");
 has('src="data:image/webp;base64,', "header logo icon embedded data URI");
-ok((html.match(/data:image\/webp;base64,/g)||[]).length===3, "icon embedded 3x favicon+apple+logo");
+ok((html.match(/data:image\/webp;base64,/g)||[]).length===4, "icon embedded 3x favicon+apple+logo + v4 hero");
 has("icon embedded as base64 data URI", "icon embed comment");
 hasnt('href="icon.webp"', "no external favicon ref (preview-safe)");
 hasnt('src="icon.webp"', "no external logo ref (preview-safe)");
